@@ -1,1 +1,4 @@
-Welcome to the supreme-electronics.github.io wiki!
+1. 審核功能
+  - 管理員
+  - 編輯者
+2. 頁面編輯
