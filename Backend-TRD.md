@@ -51,9 +51,10 @@
 
 3. 文章 CRUD
 4. 審核功能
+5. 版本功能
 
 ### 4.2 Feature Limitations
-> Detail any limitations or constraints on the features.
+1. 版本紀錄不超過 5 版，超過的會 rotate
 
 ### 4.3 Excluded Content
 > List any content explicitly excluded from the project scope.
@@ -61,7 +62,6 @@
 ## 5. Technical Detail
 
 ### 5.1 Architecture
-> Explain the overall architecture, including components and interactions.
 
 ### 5.2 Database
 > Describe the database structure, tables, and relationships.
