@@ -23,13 +23,11 @@
   - Editor
   - Viewer
 
-### 2.3 
-- Localization
+### 2.3 Localization
   - 英文
   - 中文
 
-### 2.4
-- Analytics
+### 2.4 Analytics
   - 網站瀏覽人數統計
   - 即時在線人數
   - 報表產生
