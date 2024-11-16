@@ -1,5 +1,4 @@
 # Backend TRD
-
 ## 1. Background
 至上 ESG 網站後端，提供使用者編輯新增網頁內容和權限驗證。
 
@@ -62,9 +61,41 @@
 ## 5. Technical Detail
 
 ### 5.1 Architecture
+```mermaid
+architecture-beta
+    group backend(cloud)[Linode]
+    group frontend(cloud)[Vercel]
 
+    service db(database)[PostgreSQL] in backend
+    service rails(server)[Rails] in backend
+
+    service nextjs(server)[Nextjs] in frontend
+
+    nextjs:R --> L:rails
+    rails:T --> B:db
+```
 ### 5.2 Database
-> Describe the database structure, tables, and relationships.
+
+```mermaid
+erDiagram
+    PAGES {
+        string title
+        string tag
+        string thumbnail
+        string category
+        date data
+        text summary
+        json content
+    }
+
+    USERS {
+        string email
+        string password
+        string name
+        string role
+    }
+
+```
 
 ### 5.3 Logical Data Flow
 > Provide a diagram or description of the logical data flow within the system.
