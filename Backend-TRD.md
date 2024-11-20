@@ -129,7 +129,7 @@ sequenceDiagram
     Backend->>DB: Update the version of the page or create new version
 ```
 
-3. Admin Approve page
+3. Admin Approve the changed
 ```mermaid
 sequenceDiagram
     actor admin
