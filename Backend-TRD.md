@@ -104,7 +104,7 @@ erDiagram
 
 ### 5.3 Logical Data Flow
 
-1. Read Pages
+1. User Read Pages
 ```mermaid
 sequenceDiagram
     actor user
@@ -113,7 +113,7 @@ sequenceDiagram
     user->>Frontend: Get page
 ```
 
-2. Update/Delete Pages
+2. User Update/Delete Pages
 ```mermaid
 sequenceDiagram
     actor user
@@ -121,12 +121,15 @@ sequenceDiagram
     participant Backend
     participant DB
 
-    user->>Frontend: Get the lastest version of the pages
-    Frontend->>Backend: Update the page
-    Backend->>DB: update the Version of the page
+    user->>Frontend: Go to edit page
+    Frontend->>Backend: Get /admin/pages/:id
+    Backend->>Frontend: return the lastest version of pages
+    user->>Frontend: Update the page
+    Frontend->>Backend: PUT /admin/pages/:id
+    Backend->>DB: Update the version of the page or create new version
 ```
 
-3. Review Pages Change
+3. Admin Approve page
 ```mermaid
 sequenceDiagram
     actor admin
@@ -135,10 +138,10 @@ sequenceDiagram
     participant DB
 
     admin->>Frontend: Approve the version
-    Frontend->>Backend: Update the version of the page
+    Frontend->>Backend: PUT /admin/pages/:id/versions/:version_id
     Backend->>DB: Mark the status of the version approved
     Backend->>Frontend: Ask rebuild pages
-    Frontend->>Backend: Get the stable pages information
+    Frontend->>Backend: Get /pages/:id
     Backend->>DB: Query pages with the stable version
     Backend->>Frontend: Return pages information
 ```
@@ -165,7 +168,8 @@ sequenceDiagram
 [API doc](https://glaze-transport-98f.notion.site/TRD-1441ee827e22803f854ff6494359ad5c?pvs=4)
 
 ### 5.5 Error Handling
-> Explain the error-handling mechanisms and strategies for managing failures.
+1. when user has not logged in, return 401
+2. when pages cannot found, return 404
 
 ### 5.6 Limitation and Foreseeable Issues
 > List any foreseeable limitations and issues that could arise.
