@@ -78,23 +78,28 @@ architecture-beta
 
 ```mermaid
 erDiagram
-    PAGES {
-        string title
-        string tag
-        string thumbnail
+    Pages {
         string category
-        date data
-        text summary
-        json content
+        string thumbnail
     }
 
-    USERS {
+    Users {
         string email
         string password
         string name
         string role
     }
 
+    Versions {
+        bigint page_id
+        string status
+        string title
+        string en-title
+        text summary
+        text en-summary
+        json content
+        json en-content
+    }
 ```
 
 ### 5.3 Logical Data Flow
