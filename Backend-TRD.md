@@ -99,31 +99,65 @@ erDiagram
 
 ### 5.3 Logical Data Flow
 
-1. Page CRUD
+1. Read Pages
 ```mermaid
 sequenceDiagram
     actor user
-    actor admin
-    participant Vercel
+    participant Frontend
+
+    user->>Frontend: Get page
+```
+
+2. Update/Delete Pages
+```mermaid
+sequenceDiagram
+    actor user
+    participant Frontend
     participant Backend
     participant DB
 
-    POS app->>pos-service: get customer info
-    pos-service->>open-api: get customer <br/>get user_credit_fulfillment_summary<br/>get member_point_fulfillment_summary
-    open-api->>pos-service: return customer<br/>user_credit_fulfillment_summary<br/>member_point_fulfillment_summary
-    rect rgba(33,66,99,0.5)
-        pos-service->>open-api: get /v1/shoplytics/query_data_service
-        open-api->>ec-data-service: get /pos/user_lifetime_profile (TBD)
-        ec-data-service->>pos_pg: query pos_stg.pos_report 
-        pos_pg->>ec-data-service: return result
-        ec-data-service-->>ec-data-service: calculate average
-        ec-data-service->>open-api: return user_lifetime_profile
-        open-api->>pos-service: return user_lifetime_profile
-    end
+    user->>Frontend: Get the lastest version of the pages
+    Frontend->>Backend: Update the page
+    Backend->>DB: update the Version of the page
+```
+
+3. Review Pages Change
+```mermaid
+sequenceDiagram
+    actor admin
+    participant Frontend
+    participant Backend
+    participant DB
+
+    admin->>Frontend: Approve the version
+    Frontend->>Backend: Update the version of the page
+    Backend->>DB: Mark the status of the version approved
+    Backend->>Frontend: Ask rebuild pages
+    Frontend->>Backend: Get the stable pages information
+    Backend->>DB: Query pages with the stable version
+    Backend->>Frontend: Return pages information
+```
+
+4. Admin Authentication
+```mermaid
+sequenceDiagram
+    actor admin
+    participant Frontend
+    participant Backend
+    participant DB
+
+    admin->>Frontend: Sign in with email and password
+    Frontend->>Backend: POST /sessions
+    Backend->>DB: Query User
+    Backend->>Frontend: Return and store token
+
+    admin->>Frontend: Do something...
+    Frontend->>Backend: Call API with token
 ```
 
 ### 5.4 Components
-> Detail the different components involved and their specific functions.
+
+[API doc](https://glaze-transport-98f.notion.site/TRD-1441ee827e22803f854ff6494359ad5c?pvs=4)
 
 ### 5.5 Error Handling
 > Explain the error-handling mechanisms and strategies for managing failures.
