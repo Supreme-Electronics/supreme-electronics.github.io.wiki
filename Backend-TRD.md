@@ -98,7 +98,29 @@ erDiagram
 ```
 
 ### 5.3 Logical Data Flow
-> Provide a diagram or description of the logical data flow within the system.
+
+1. Page CRUD
+```mermaid
+sequenceDiagram
+    actor user
+    actor admin
+    participant Vercel
+    participant Backend
+    participant DB
+
+    POS app->>pos-service: get customer info
+    pos-service->>open-api: get customer <br/>get user_credit_fulfillment_summary<br/>get member_point_fulfillment_summary
+    open-api->>pos-service: return customer<br/>user_credit_fulfillment_summary<br/>member_point_fulfillment_summary
+    rect rgba(33,66,99,0.5)
+        pos-service->>open-api: get /v1/shoplytics/query_data_service
+        open-api->>ec-data-service: get /pos/user_lifetime_profile (TBD)
+        ec-data-service->>pos_pg: query pos_stg.pos_report 
+        pos_pg->>ec-data-service: return result
+        ec-data-service-->>ec-data-service: calculate average
+        ec-data-service->>open-api: return user_lifetime_profile
+        open-api->>pos-service: return user_lifetime_profile
+    end
+```
 
 ### 5.4 Components
 > Detail the different components involved and their specific functions.
