@@ -178,7 +178,18 @@ sequenceDiagram
 > Detail security protocols, checks, and compliance measures.
 
 ### 5.8 Timeline and Phasing
-> Provide an estimated timeline and phases for project completion.
+| Task | Time |
+| --- | --- |
+| Infra | 3d |
+| 取得 Page ids API | 1d |
+| 取得 Page 詳細資料 | 2d |
+| 後台取得 Page ids | 2d |
+| 後台取得 Page 詳細資料 | 2d |
+| 後台建立頁面 | 2d |
+| 後台更新頁面 | 2d |
+| 後台刪除頁面 | 1d |
+| 後台更新審核狀態 | 1d |
+| 登入 | 4d |
 
 ## 6. Test Plan
 
