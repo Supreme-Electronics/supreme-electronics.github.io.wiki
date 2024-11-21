@@ -140,7 +140,7 @@ sequenceDiagram
     admin->>Frontend: Approve the version
     Frontend->>Backend: PUT /admin/pages/:id/versions/:version_id
     Backend->>DB: Mark the status of the version approved
-    Backend->>Frontend: Ask rebuild pages
+    Backend->>Frontend: Ask rebuild pages(timing for checking)
     Frontend->>Backend: Get /pages/:id
     Backend->>DB: Query pages with the stable version
     Backend->>Frontend: Return pages information
